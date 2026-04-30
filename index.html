@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoMove - Bonny to Port Harcourt</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+body { background:#f7f9fc; color:#333; }
+
+header {
+  background: linear-gradient(135deg, #111827 0%, #1a202c 100%);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #0d6efd 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: logoBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), logoGlow 2s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes logoBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0px rgba(13, 110, 253, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(13, 110, 253, 0.6)) drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+  }
+}
+
+@keyframes carBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+nav a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 10px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 110, 253, 0.12);
+  border-radius: 10px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0d6efd, #00d4ff);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav a:hover {
+  color: #00d4ff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(13, 110, 253, 0.4);
+}
+
+nav a:hover::before {
+  left: 0;
+  background: rgba(13, 110, 253, 0.18);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+@media(max-width: 768px) {
+  header {
+    padding: 12px 20px;
+  }
+
+  header h2 {
+    font-size: 20px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  nav {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #111827 0%, #1a202c 100%);
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+
+  nav.active {
+    max-height: 300px;
+  }
+
+  nav a {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 0;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
+}
+
+.hero {
+  position: relative;
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 50%, #00d4ff 100%);
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-box, .booking-box {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  margin:20px auto;
+  padding:35px;
+  max-width:520px;
+  border-radius:18px;
+  box-shadow: 0 10px 35px rgba(13, 110, 253, 0.15), 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid rgba(13, 110, 253, 0.12);
+  backdrop-filter: blur(10px);
+  animation: formSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes formSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-box h3, .booking-box h3 {
+  color: #0d6efd;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.form-group {
+  margin-bottom:22px;
+  position: relative;
+}
+
+label {
+  display:block;
+  font-weight:600;
+  margin-bottom:10px;
+  font-size:14px;
+  color:#1a3a52;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.required { color:#dc3545; }
+
+.auth-box input, .booking-box input, .booking-box select {
+  width:100%;
+  padding:13px 16px;
+  margin:6px 0;
+  border-radius:12px;
+  border:2px solid #e0e7ff;
+  font-size:14px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing:border-box;
+  background-color: #f8fbff;
+  color: #1a3a52;
+  font-weight: 500;
+}
+
+.auth-box input::placeholder {
+  color:#a0a8b5;
+  font-weight: 400;
+}
+
+.auth-box input:focus, .booking-box input:focus, .booking-box select:focus {
+  outline:none;
+  border-color:#0d6efd;
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12), inset 0 0 0 1px rgba(13, 110, 253, 0.2);
+  background-color:#ffffff;
+  transform: translateY(-2px);
+}
+
+.auth-box input.error-input, .booking-box input.error-input {
+  border-color:#dc3545 !important;
+  background-color:#fff5f5;
+  animation: inputShake 0.4s ease-in-out;
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.btn {
+  width:100%;
+  padding:15px 20px;
+  background: linear-gradient(135deg, #0d6efd 0%, #00a8ff 50%, #00d4ff 100%);
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  margin-top:18px;
+  font-weight:600;
+  font-size:15px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.35), 0 1px 3px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #0099ff 0%, #0088ff 50%, #0099ff 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.5), 0 2px 8px rgba(0,0,0,0.15);
+  letter-spacing: 1px;
+}
+
+.btn:active {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.error-msg {
+  color:#d32f2f;
+  font-size:12px;
+  margin-top:3px;
+  display:none;
+}
+
+.error-msg.show {
+  display:block;
+}
+
+.success-msg {
+  color:#2e7d32;
+  background:#e8f5e9;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:15px;
+  font-size:14px;
+  display:none;
+}
+
+.success-msg.show {
+  display:block;
+}
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+@media(max-width:600px) {
+  .form-row { grid-template-columns:1fr; }
+}
+
+.booking-box { display:none; }
+#loginBox { display:none; }
+
+.info {
+  padding:40px 20px;
+  background: linear-gradient(135deg, #f0f7ff 0%, #e7f1ff 100%);
+  text-align:center;
+  border-top: 3px solid #0d6efd;
+}
+
+.info h3 {
+  color: #0d6efd;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.info p {
+  color: #1a3a52;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:25px;
+  padding:40px 20px;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8faff 100%);
+}
+
+.card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  padding:25px;
+  border-radius:14px;
+  text-align:center;
+  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+  cursor:pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(13, 110, 253, 0.2);
+  border-color: #0d6efd;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.card h3 {
+  color: #0d6efd;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #1a3a52;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+@media(max-width:600px) {
+  .form-row { grid-template-columns:1fr; }
+}
+
+footer {
+  text-align:center;
+  padding:35px 20px;
+  background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%);
+  color:white;
+  margin-top:30px;
+  font-size:14px;
+}
+
+footer p {
+  margin: 8px 0;
+  opacity: 0.95;
+}
+
+footer strong {
+  font-size: 16px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.fare-box {
+  background: linear-gradient(135deg, #e7f1ff 0%, #d9e8ff 100%);
+  padding:18px;
+  border-radius:12px;
+  margin:20px 0;
+  border-left: 4px solid #0d6efd;
+}
+
+.fare-box p {
+  margin: 8px 0;
+  color: #1a3a52;
+  font-size: 14px;
+}
+
+.fare-box strong {
+  color: #0d6efd;
+  font-size: 15px;
+}
+
+.fare-box #fareEstimate {
+  color: #0099ff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn-logout {
+  background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3) !important;
+}
+
+.btn-logout:hover {
+  background: linear-gradient(135deg, #5a6268 0%, #4e555b 100%) !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🚗 GoMove</h2>
+  <nav id="navMenu">
+    <a onclick="showSignup()">Sign Up</a>
+    <a onclick="showLogin()">Sign In</a>
+    <a href="#services">Transport</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Bonny → Port Harcourt Transport Service</h1>
+  <p>Sign up or sign in to book your trip</p>
+
+  <!-- SIGNUP -->
+  <div class="auth-box" id="signupBox">
+    <h3>Create Account</h3>
+    <div class="success-msg" id="signupSuccess">✓ Account created successfully!</div>
+    
+    <div class="form-group">
+      <label for="name">Full Name <span class="required">*</span></label>
+      <input type="text" id="name" placeholder="Enter your full name">
+      <div class="error-msg" id="nameError">Please enter a valid name</div>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email Address <span class="required">*</span></label>
+      <input type="email" id="email" placeholder="example@email.com">
+      <div class="error-msg" id="emailError">Please enter a valid email</div>
+    </div>
+    
+    <div class="form-group">
+      <label for="phone">Phone Number <span class="required">*</span></label>
+      <input type="tel" id="phone" placeholder="+234 800 000 0000">
+      <div class="error-msg" id="phoneError">Please enter a valid phone number</div>
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Password <span class="required">*</span></label>
+      <input type="password" id="password" placeholder="Minimum 6 characters">
+      <div class="error-msg" id="passwordError">Password must be at least 6 characters</div>
+    </div>
+    
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter password">
+      <div class="error-msg" id="confirmPasswordError">Passwords do not match</div>
+    </div>
+    
+    <button class="btn" onclick="signup()">Create Account</button>
+
+    <p style="margin-top:15px; font-size:14px; text-align:center;">
+      Already have an account? 
+      <a onclick="showLogin()" style="color:#0d6efd; cursor:pointer; font-weight:bold;">Sign In</a>
+    </p>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="auth-box" id="loginBox">
+    <h3>Sign In</h3>
+    
+    <div class="form-group">
+      <label for="loginEmail">Email Address <span class="required">*</span></label>
+      <input type="email" id="loginEmail" placeholder="example@email.com">
+      <div class="error-msg" id="loginEmailError">Please enter a valid email</div>
+    </div>
+    
+    <div class="form-group">
+      <label for="loginPassword">Password <span class="required">*</span></label>
+      <input type="password" id="loginPassword" placeholder="Enter your password">
+      <div class="error-msg" id="loginPasswordError">Please enter your password</div>
+    </div>
+    
+    <button class="btn" onclick="login()">Sign In</button>
+
+    <p style="margin-top:15px; font-size:14px; text-align:center;">
+      Don't have an account? 
+      <a onclick="showSignup()" style="color:#0d6efd; cursor:pointer; font-weight:bold;">Sign Up</a>
+    </p>
+  </div>
+
+  <!-- BOOKING -->
+  <div class="booking-box" id="bookingBox">
+    <h3>Book Your Trip</h3>
+    <p id="userGreeting" style="margin-bottom: 20px; font-weight: bold; color:#0d6efd;"></p>
+    <div class="success-msg" id="bookingSuccess">✓ Booking confirmed! Check your email for details.</div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pickupLocation">Pickup Location <span class="required">*</span></label>
+        <input type="text" id="pickupLocation" value="Bonny" disabled>
+      </div>
+      <div class="form-group">
+        <label for="dropLocation">Drop Location <span class="required">*</span></label>
+        <input type="text" id="dropLocation" value="Port Harcourt" disabled>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="bookDate">Travel Date <span class="required">*</span></label>
+        <input type="date" id="bookDate" min="">
+        <div class="error-msg" id="dateError">Please select a valid date</div>
+      </div>
+      <div class="form-group">
+        <label for="bookTime">Time <span class="required">*</span></label>
+        <input type="time" id="bookTime">
+        <div class="error-msg" id="timeError">Please select a time</div>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="rideType">Vehicle Type <span class="required">*</span></label>
+      <select id="rideType">
+        <option value="">-- Select Vehicle Type --</option>
+        <option value="Taxi">Taxi (₦2,500 - ₦3,500)</option>
+        <option value="Bus">Bus (₦500 - ₦1,200)</option>
+        <option value="Premium">Premium Car (₦4,000 - ₦6,000)</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label for="passengers">Number of Passengers <span class="required">*</span></label>
+      <select id="passengers">
+        <option value="">-- Select --</option>
+        <option value="1">1 Passenger</option>
+        <option value="2">2 Passengers</option>
+        <option value="3">3 Passengers</option>
+        <option value="4">4 Passengers</option>
+        <option value="5">5+ Passengers</option>
+      </select>
+    </div>
+    
+    <div class="fare-box">
+      <p><strong>Estimated Fare:</strong> <span id="fareEstimate">₦2,500</span></p>
+      <p style="font-size:12px; opacity: 0.8; margin-top:5px;">Fare may vary based on traffic and distance</p>
+    </div>
+    
+    <button class="btn" onclick="bookRide()">Confirm Booking</button>
+    <button class="btn btn-logout" onclick="logout()">Logout</button>
+  </div>
+</section>
+
+<section class="info">
+  <h3>About This Route</h3>
+  <p>The Bonny to Port Harcourt route is one of the busiest travel paths in Rivers State. Our service connects passengers with reliable taxis and buses for safe and convenient daily transportation.</p>
+  <p>Trips are available throughout the day with affordable pricing and verified drivers.</p>
+</section>
+
+<section id="services" class="services">
+  <div class="card" onclick="selectService('Taxi')">
+    <h3>Taxi</h3>
+    <p>Fast, private and comfortable travel</p>
+  </div>
+  <div class="card" onclick="selectService('Bus')">
+    <h3>Bus</h3>
+    <p>Affordable shared transport for daily commuters</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <p><strong>GoMove Transport Service</strong></p>
+  <p>Route: Bonny ↔ Port Harcourt</p>
+  <p>Phone: +234 800 000 0000</p>
+  <p>Email: Bonnygomove@gmail.com</p>
+</footer>
+
+<script>
+// SWITCH VIEWS
+function showLogin() {
+  document.getElementById('signupBox').style.display = 'none';
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('bookingBox').style.display = 'none';
+}
+
+function showSignup() {
+  document.getElementById('signupBox').style.display = 'block';
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('bookingBox').style.display = 'none';
+}
+
+// Email validation
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+function isValidPhone(phone) {
+  const phoneRegex = /^(\+234|0)[0-9]{10}$|^\+[0-9]{10,15}$/;
+  return phoneRegex.test(phone.replace(/\s/g, ''));
+}
+
+function clearErrors() {
+  document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('.error-input').forEach(el => el.classList.remove('error-input'));
+}
+
+// SIGNUP
+function signup() {
+  clearErrors();
+  
+  let name = document.getElementById('name').value.trim();
+  let email = document.getElementById('email').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let password = document.getElementById('password').value;
+  let confirmPassword = document.getElementById('confirmPassword').value;
+  let hasError = false;
+
+  if (!name || name.length < 2) {
+    document.getElementById('nameError').classList.add('show');
+    document.getElementById('name').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (!isValidEmail(email)) {
+    document.getElementById('emailError').classList.add('show');
+    document.getElementById('email').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (!isValidPhone(phone)) {
+    document.getElementById('phoneError').classList.add('show');
+    document.getElementById('phone').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (password.length < 6) {
+    document.getElementById('passwordError').classList.add('show');
+    document.getElementById('password').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (password !== confirmPassword) {
+    document.getElementById('confirmPasswordError').classList.add('show');
+    document.getElementById('confirmPassword').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (hasError) return;
+
+  // Save user (localStorage)
+  let hashedPassword = btoa(password);
+  localStorage.setItem('userName', name);
+  localStorage.setItem('userEmail', email);
+  localStorage.setItem('userPhone', phone);
+  localStorage.setItem('userPassword', hashedPassword);
+  localStorage.setItem('isLoggedIn', 'true');
+
+  document.getElementById('signupSuccess').classList.add('show');
+  setTimeout(() => showLogin(), 1500);
+}
+
+// LOGIN
+function login() {
+  clearErrors();
+  let email = document.getElementById('loginEmail').value.trim();
+  let password = document.getElementById('loginPassword').value;
+  let hasError = false;
+
+  if (!isValidEmail(email)) {
+    document.getElementById('loginEmailError').classList.add('show');
+    document.getElementById('loginEmail').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (!password) {
+    document.getElementById('loginPasswordError').classList.add('show');
+    document.getElementById('loginPassword').classList.add('error-input');
+    hasError = true;
+  }
+
+  if (hasError) return;
+
+  let savedEmail = localStorage.getItem('userEmail');
+  let savedPassword = localStorage.getItem('userPassword');
+  let hashedInput = btoa(password);
+
+  if (email === savedEmail && hashedInput === savedPassword) {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('bookingBox').style.display = 'block';
+    document.getElementById('userGreeting').textContent = `Welcome back, ${localStorage.getItem('userName')}!`;
+    setMinDate();
+  } else {
+    alert('Invalid email or password');
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+  }
+}
+
+// Set minimum date to today
+function setMinDate() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bookDate').setAttribute('min', today);
+}
+
+// Update fare estimate
+function updateFareEstimate() {
+  const rideType = document.getElementById('rideType').value;
+  const passengers = document.getElementById('passengers').value;
+  
+  let basefare = 2500;
+  
+  if (rideType === 'Bus') basefare = 800;
+  if (rideType === 'Premium') basefare = 5000;
+  
+  let totalfare = basefare * (passengers ? passengers : 1);
+  document.getElementById('fareEstimate').textContent = '₦' + totalfare.toLocaleString();
+}
+
+// BOOK RIDE
+function bookRide() {
+  clearErrors();
+  let date = document.getElementById('bookDate').value;
+  let time = document.getElementById('bookTime').value;
+  let rideType = document.getElementById('rideType').value;
+  let passengers = document.getElementById('passengers').value;
+  let hasError = false;
+
+  if (!date) {
+    document.getElementById('dateError').classList.add('show');
+    hasError = true;
+  }
+
+  if (!time) {
+    document.getElementById('timeError').classList.add('show');
+    hasError = true;
+  }
+
+  if (!rideType) {
+    alert('Please select a vehicle type');
+    hasError = true;
+  }
+
+  if (!passengers) {
+    alert('Please select number of passengers');
+    hasError = true;
+  }
+
+  if (hasError) return;
+
+  const fare = document.getElementById('fareEstimate').textContent;
+  const userName = localStorage.getItem('userName');
+  const userEmail = localStorage.getItem('userEmail');
+
+  document.getElementById('bookingSuccess').classList.add('show');
+  
+  // Store booking
+  let booking = {
+    name: userName,
+    email: userEmail,
+    date: date,
+    time: time,
+    type: rideType,
+    passengers: passengers,
+    fare: fare,
+    timestamp: new Date().toLocaleString()
+  };
+  
+  localStorage.setItem('lastBooking', JSON.stringify(booking));
+  
+  setTimeout(() => {
+    alert(`✓ Booking Confirmed!\n\nDate: ${date}\nTime: ${time}\nVehicle: ${rideType}\nPassengers: ${passengers}\nEstimated Fare: ${fare}\n\nDriver will arrive in 5-10 minutes.\nConfirmation sent to ${userEmail}`);
+    document.getElementById('bookingSuccess').classList.remove('show');
+  }, 500);
+}
+
+// SELECT SERVICE
+function selectService(service) {
+  if (localStorage.getItem('isLoggedIn') === 'true') {
+    document.getElementById('rideType').value = service;
+    document.getElementById('signupBox').style.display = 'none';
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('bookingBox').style.display = 'block';
+    document.getElementById('userGreeting').textContent = `Welcome back, ${localStorage.getItem('userName')}!`;
+    setMinDate();
+  } else {
+    showSignup();
+  }
+}
+
+// LOGOUT
+function logout() {
+  localStorage.removeItem('isLoggedIn');
+  localStorage.removeItem('userName');
+  document.getElementById('signupBox').style.display = 'block';
+  document.getElementById('bookingBox').style.display = 'none';
+  document.getElementById('name').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('password').value = '';
+  document.getElementById('confirmPassword').value = '';
+  alert('Logged out successfully');
+}
+
+// Toggle mobile menu
+function toggleMenu() {
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('active');
+}
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('hamburger').classList.remove('active');
+    document.getElementById('navMenu').classList.remove('active');
+  });
+});
+
+// Update fare when ride type or passengers change
+document.addEventListener('DOMContentLoaded', function() {
+  const rideTypeSelect = document.getElementById('rideType');
+  const passengersSelect = document.getElementById('passengers');
+  
+  if (rideTypeSelect) rideTypeSelect.addEventListener('change', updateFareEstimate);
+  if (passengersSelect) passengersSelect.addEventListener('change', updateFareEstimate);
+  
+  // Check if user is logged in on page load
+  if (localStorage.getItem('isLoggedIn') === 'true') {
+    document.getElementById('signupBox').style.display = 'none';
+    document.getElementById('bookingBox').style.display = 'block';
+    document.getElementById('userGreeting').textContent = `Welcome back, ${localStorage.getItem('userName')}!`;
+    setMinDate();
+  }
+});
+</script>
+
+</body>
+</html>

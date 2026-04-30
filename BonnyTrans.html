@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoMove - Bonny to Port Harcourt</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body { background: #f7f9fc; color: #333; }
+
+    header {
+      background: #111827;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 15px;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav a:hover { opacity: 0.8; }
+
+    .hero {
+      padding: 40px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #0d6efd, #3b82f6);
+      color: white;
+    }
+
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+
+    .auth-box {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .booking-box {
+      display: none;
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 500px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .booking-box input, .booking-box select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .info {
+      padding: 20px;
+      background: #eef2ff;
+      text-align: center;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card:hover { transform: scale(1.03); }
+
+    .error { color: #d32f2f; font-size: 12px; margin-top: 5px; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111827;
+      color: white;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>GoMove</h2>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#services">Transport</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Bonny → Port Harcourt Transport Service</h1>
+  <p>Sign up, book your trip, and travel safely every day</p>
+
+  <!-- SIGNUP -->
+  <div class="auth-box" id="signupBox">
+    <h3>Create Account</h3>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn" onclick="signup()">Sign Up</button>
+  </div>
+
+  <!-- BOOKING (hidden until signup) -->
+  <div class="booking-box" id="bookingBox">
+    <h3>Book Your Trip</h3>
+    <input type="text" value="Bonny" disabled>
+    <input type="text" value="Port Harcourt" disabled>
+    <select id="rideType">
+      <option value="Taxi">Taxi</option>
+      <option value="Bus">Bus</option>
+    </select>
+    <button class="btn" onclick="bookRide()">Book Now</button>
+    <button class="btn" style="background: #6c757d; margin-top: 10px;" onclick="logout()">Logout</button>
+  </div>
+</section>
+
+<section class="info">
+  <h3>About This Route</h3>
+  <p>The Bonny to Port Harcourt route is one of the busiest travel paths in Rivers State. Our service connects passengers with reliable taxis and buses for safe and convenient daily transportation.</p>
+  <p>Trips are available throughout the day with affordable pricing and verified drivers.</p>
+</section>
+
+<section id="services" class="services">
+  <div class="card" onclick="selectService('Taxi')">
+    <h3>Taxi</h3>
+    <p>Fast, private and comfortable travel</p>
+  </div>
+  <div class="card" onclick="selectService('Bus')">
+    <h3>Bus</h3>
+    <p>Affordable shared transport for daily commuters</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <p><strong>GoMove Transport Service</strong></p>
+  <p>Route: Bonny ↔ Port Harcourt</p>
+  <p>Phone: +234 800 000 0000</p>
+  <p>Email: support@gomove.com</p>
+  <p>Operating Hours: 6:00 AM – 9:00 PM (Daily)</p>
+  <p>Safe, Reliable, and Affordable Transportation</p>
+</footer>
+
+<script>
+  // Email validation
+  function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  function signup() {
+    let name = document.getElementById('name').value.trim();
+    let email = document.getElementById('email').value.trim();
+    let password = document.getElementById('password').value;
+
+    if (!name || !email || !password) {
+      alert('Please fill all fields to sign up');
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      alert('Please enter a valid email address');
+      return;
+    }
+
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters');
+      return;
+    }
+
+    // Hash password (simple approach - use bcrypt in production)
+    let hashedPassword = btoa(password); // Base64 encoding (not secure, for demo only)
+    
+    localStorage.setItem('userName', name);
+    localStorage.setItem('userEmail', email);
+    localStorage.setItem('userPassword', hashedPassword);
+    localStorage.setItem('isLoggedIn', 'true');
+
+    alert('Account created successfully! You can now book a ride.');
+
+    document.getElementById('signupBox').style.display = 'none';
+    document.getElementById('bookingBox').style.display = 'block';
+  }
+
+  function bookRide() {
+    let type = document.getElementById('rideType').value;
+    alert(`Booking confirmed!\nRoute: Bonny → Port Harcourt\nType: ${type}\n\nEstimated fare: ₦2,500 - ₦5,000\nDriver will arrive in 5-10 minutes`);
+  }
+
+  function selectService(service) {
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+      document.getElementById('rideType').value = service;
+      document.getElementById('signupBox').style.display = 'none';
+      document.getElementById('bookingBox').style.display = 'block';
+    } else {
+      document.getElementById('signupBox').style.display = 'block';
+      document.getElementById('bookingBox').style.display = 'none';
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('userName');
+    document.getElementById('signupBox').style.display = 'block';
+    document.getElementById('bookingBox').style.display = 'none';
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+    alert('Logged out successfully');
+  }
+
+  // Check if user is logged in on page load
+  window.addEventListener('load', function() {
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+      document.getElementById('signupBox').style.display = 'none';
+      document.getElementById('bookingBox').style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
